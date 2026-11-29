@@ -1,75 +1,15 @@
-# React + TypeScript + Vite
+# Pachanga7 · Landing Page
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Misión M5 · Pixel Perfect — Web Development I.
 
-Currently, two official plugins are available:
+## Cómo probarlo
+Ejecuta `npm install` y arranca el proyecto con `npm run dev`.
+utilizando las DevTools en  se puede  comprobar el diseño mobile-first en `360px`, `768px` y `1280px` sin scroll horizontal. Pulsando el botón `🌙 / ☀️` de la barra superior se alterna entre modo claro y oscuro, recargar la página para ver la animación de entrada  y navegar con la tecla `Tab` para verificar el foco  en enlaces y botones.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Uso de IA
+Usé Gemini como pareja de programación. Ejemplo de prompt real: "¿Cómo se configura en Tailwind v4 el modo oscuro por clase con `@custom-variant` y cómo registro una animación `@keyframes` dentro de `@theme`". Verifiqué cada paso arrancando el servidor (`npm run dev`), comprobando la consola de Vite, probando las vistas de `360px`, `768px` y `1280px` y revisando el modo en claro y oscuro
 
-## React Compiler
+## Autopsia
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
-
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
+1. En `src/index.css` definí los colores de marca, el radio de tarjeta y la animación de entrada como tokens dentro de `@theme` (`--color-cesped`, `--radius-card`, `--animate-entrada`). Descarté la alternativa de usar valores  como `bg-[#15803d]` o `rounded-[16px]` repetidos por todo el JSX porque  obligarían a cambiar cada clase a mano si quisiese cambiar cualquier cosa.
+2. Para los botones del Hero decidí crear el componente `Boton.tsx` con variantes y el helper `cn()`  Descarté la alternativa de agrupar las utilidades en clases CSS  con `@apply` porque  no resuelve conflictos al sobrescribir clases.
