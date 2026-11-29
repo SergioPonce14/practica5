@@ -4,7 +4,7 @@ export interface Caracteristica {
   titulo: string;
   descripcion: string;
 }
-
+// Lista de características con sus respectivos detalles
 export const caracteristicas: Caracteristica[] = [
   {
     id: 'convocatoria',

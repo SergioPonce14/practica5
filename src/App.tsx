@@ -10,8 +10,11 @@ export default function App() {
     setOscuro((prev) => !prev);
   }
 
+  // Codigo JSX para la interfaz de usuario
   return (
+    // Contenedor principal con clases para estilos y temas
     <div className="min-h-screen bg-slate-50 text-slate-900 transition-colors dark:bg-slate-950 dark:text-slate-100">
+      {/* Contenedor principal con clases para estilos y temas */}
       <header className="sticky top-0 z-10 border-b border-slate-200 bg-white/90 backdrop-blur dark:border-slate-800 dark:bg-slate-950/90">
         <nav className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3 md:px-6">
           <a href="#inicio" className="flex items-center gap-2 text-lg font-bold">
@@ -20,21 +23,23 @@ export default function App() {
             </span>
             <span>Pachanga7</span>
           </a>
-
+          {/* Contenedor para los enlaces de navegación y el botón de cambio de tema */}
           <div className="flex items-center gap-6">
             <ul className="hidden gap-6 text-sm font-medium text-slate-600 md:flex dark:text-slate-300">
               <li>
+                {/* Enlace de navegación al inicio con efecto hover para cambiar el color del texto */}
                 <a href="#inicio" className="hover:text-cesped dark:hover:text-cesped-claro">
                   Inicio
                 </a>
               </li>
               <li>
+                {/* Enlace de navegación a la sección de características con efecto hover para cambiar el color del texto */}
                 <a href="#caracteristicas" className="hover:text-cesped dark:hover:text-cesped-claro">
                   Características
                 </a>
               </li>
             </ul>
-
+            {/* Botón para cambiar entre el tema oscuro y claro con iconos */}
             <button
               type="button"
               onClick={toggleTema}
@@ -48,6 +53,7 @@ export default function App() {
       </header>
 
       <main>
+        {/* Sección de inicio con animación de entrada y contenido centrado */}
         <section
           id="inicio"
           className="motion-safe:animate-entrada mx-auto flex max-w-3xl flex-col items-center px-4 py-16 text-center md:py-24"
@@ -55,7 +61,7 @@ export default function App() {
           <span className="rounded-full bg-amarilla px-4 py-1 text-xs font-bold text-slate-950">
             Fútbol 7 semanal sin líos
           </span>
-
+          {/* Título principal con clases para estilos y temas */}
           <h1 className="mt-6 text-4xl font-bold tracking-tight md:text-6xl">
             Organiza tu pachanga en{' '}
             <span className="text-cesped dark:text-cesped-claro">dos minutos</span>
@@ -64,7 +70,7 @@ export default function App() {
           <p className="mt-6 max-w-xl text-base text-slate-600 md:text-lg dark:text-slate-300">
             Confirma asistencia en un toque, reparte equipos equilibrados y divide el coste de la pista.
           </p>
-
+          {/* Contenedor para los botones de acción con clases para estilos y temas */}
           <div className="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
             <Boton className="w-full sm:w-auto">Crear partido gratis</Boton>
             <Boton variante="secundario" className="w-full sm:w-auto">
@@ -72,11 +78,12 @@ export default function App() {
             </Boton>
           </div>
         </section>
-
+        {/* Sección de características con animación de entrada y contenido centrado */}
         <section id="caracteristicas" className="mx-auto max-w-5xl px-4 py-12 md:px-6">
           <h2 className="text-center text-2xl font-bold md:text-3xl">
             Todo listo antes del pitido inicial
           </h2>
+          {/* Contenedor para las características con clases para estilos y temas */}
 
           <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
             {caracteristicas.map((item) => (
@@ -101,7 +108,7 @@ export default function App() {
           </div>
         </section>
       </main>
-
+      {/* Pie de página con clases para estilos y temas */}
       <footer className="mt-16 border-t border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950">
         <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 px-4 py-6 text-sm text-slate-600 sm:flex-row md:px-6 dark:text-slate-400">
           <p>© 2026 Pachanga7</p>
